@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics: Forces & Resultants</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .canvas-container {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-check-container {
+            background: #f1f5f9;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .check-input {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            width: 100%;
+        }
+
+        .check-input.is-correct {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+            color: #15803d;
+        }
+
+        .check-input.is-wrong {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .formula-box {
+            font-family: 'Courier New', Courier, monospace;
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+        <h1 class="font-bold text-xl text-blue-600">Forces Lesson</h1>
+        <div class="hidden md:flex space-x-6 text-sm font-medium">
+            <a href="#intro" class="hover:text-blue-600">Introduction</a>
+            <a href="#types" class="hover:text-blue-600">Types</a>
+            <a href="#mass-weight" class="hover:text-blue-600">Mass vs Weight</a>
+            <a href="#gravity" class="hover:text-blue-600">Gravity g</a>
+            <a href="#resultants" class="hover:text-blue-600">Resultants</a>
+        </div>
+    </nav>
+
+    <!-- Hero / Starter -->
+    <header id="intro" class="gradient-bg text-white py-16 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-block p-2 bg-blue-500 rounded-lg mb-4 text-xs font-bold uppercase tracking-widest">Starter</div>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Forces</h2>
+            <div class="grid md:grid-cols-2 gap-8 text-left mt-12 bg-white/10 p-8 rounded-2xl backdrop-blur-sm">
+                <div>
+                    <h3 class="text-blue-300 font-semibold mb-4 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Learning Objectives
+                    </h3>
+                    <ul class="space-y-2 text-slate-200">
+                        <li>• Describe what a force is and explain different types.</li>
+                        <li>• Describe the difference between mass and weight.</li>
+                        <li>• Calculate resultant forces in different planes.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-blue-300 font-semibold mb-4 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                        Keywords
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-600/50 px-3 py-1 rounded-full text-xs">Force</span>
+                        <span class="bg-blue-600/50 px-3 py-1 rounded-full text-xs">Contact Forces</span>
+                        <span class="bg-blue-600/50 px-3 py-1 rounded-full text-xs">Mass</span>
+                        <span class="bg-blue-600/50 px-3 py-1 rounded-full text-xs">Weight</span>
+                        <span class="bg-blue-600/50 px-3 py-1 rounded-full text-xs">Newton (N)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-20">
+
+        <!-- What is a Force? -->
+        <section class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 class="text-3xl font-bold border-l-4 border-blue-500 pl-4">What is a Force?</h2>
+                <p class="text-lg text-slate-600">A force is simply a <strong>push or pull</strong> acting on an object. It can change an object's state of rest or uniform motion.</p>
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="flex items-start space-x-3 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                        <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Effects of Forces</h4>
+                            <p class="text-sm text-slate-500">Change speed, direction, or shape of an object.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                        <div class="bg-green-100 p-2 rounded-lg text-green-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Measurement</h4>
+                            <p class="text-sm text-slate-500">Measured in Newtons (N) using a Newton meter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-200 aspect-video rounded-2xl flex items-center justify-center overflow-hidden relative group">
+                 <svg viewBox="0 0 400 200" class="w-full h-full p-8 bg-blue-50">
+                    <rect x="150" y="80" width="100" height="80" fill="#3b82f6" rx="4"/>
+                    <path d="M50 120 L140 120" stroke="#1e293b" stroke-width="4" marker-end="url(#arrowhead)"/>
+                    <path d="M260 120 L350 120" stroke="#1e293b" stroke-width="4" marker-end="url(#arrowhead)"/>
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#1e293b"/>
+                        </marker>
+                    </defs>
+                    <text x="70" y="105" font-family="Inter" font-weight="bold" fill="#1e293b">PUSH</text>
+                    <text x="270" y="105" font-family="Inter" font-weight="bold" fill="#1e293b">PULL</text>
+                 </svg>
+            </div>
+        </section>
+
+        <!-- Types of Forces -->
+        <section id="types" class="space-y-8">
+            <h2 class="text-3xl font-bold border-l-4 border-blue-500 pl-4">Contact vs Non-Contact</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-6 bg-blue-50/50 border border-blue-100">
+                    <h3 class="text-xl font-bold mb-4 text-blue-700">Contact Forces</h3>
+                    <p class="text-sm mb-4">Act when objects are physically touching.</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Friction</div>
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Air Resistance</div>
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Normal Reaction</div>
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Tension</div>
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Upthrust</div>
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Buoyancy</div>
+                    </div>
+                </div>
+                <div class="card p-6 bg-purple-50/50 border border-purple-100">
+                    <h3 class="text-xl font-bold mb-4 text-purple-700">Non-Contact Forces</h3>
+                    <p class="text-sm mb-4">Act over a distance (field forces).</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Gravitational</div>
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Magnetic Force</div>
+                        <div class="bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-sm font-medium">Electrostatic</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mass and Weight -->
+        <section id="mass-weight" class="space-y-8">
+            <h2 class="text-3xl font-bold border-l-4 border-blue-500 pl-4">Mass vs Weight</h2>
+            <div class="card p-8 bg-slate-50">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white rounded-xl shadow-sm">
+                            <h4 class="font-bold text-blue-600 mb-2">Mass (kg)</h4>
+                            <p class="text-sm">The amount of matter a substance is made up of. It <strong>never changes</strong> regardless of location.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl shadow-sm">
+                            <h4 class="font-bold text-red-600 mb-2">Weight (N)</h4>
+                            <p class="text-sm">The <strong>force</strong> due to gravity acting on an object. It depends on the local gravity (g).</p>
+                        </div>
+                        <div class="p-6 bg-blue-600 text-white rounded-2xl text-center">
+                            <p class="text-sm uppercase tracking-widest font-bold mb-2">The Formula</p>
+                            <p class="text-3xl font-bold">W = m &times; g</p>
+                            <p class="text-xs mt-2 italic">Earth g &approx; 9.8 N/kg</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Weight Calculator -->
+                    <div class="bg-white p-6 rounded-2xl shadow-inner border border-slate-200">
+                        <h4 class="font-bold mb-6 text-center">Interactive Gravity Lab</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold mb-2">OBJECT MASS (kg)</label>
+                                <input type="range" id="massRange" min="1" max="200" value="70" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                                <div class="text-right mt-1 font-bold text-blue-600"><span id="massVal">70</span> kg</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="setGravity(9.8, 'Earth')" class="py-2 bg-blue-100 hover:bg-blue-200 rounded-lg text-sm font-bold transition">Earth (9.8)</button>
+                                <button onclick="setGravity(1.6, 'Moon')" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-bold transition">Moon (1.6)</button>
+                                <button onclick="setGravity(3.7, 'Mars')" class="py-2 bg-red-100 hover:bg-red-200 rounded-lg text-sm font-bold transition">Mars (3.7)</button>
+                                <button onclick="setGravity(24.7, 'Jupiter')" class="py-2 bg-orange-100 hover:bg-orange-200 rounded-lg text-sm font-bold transition">Jupiter (24.7)</button>
+                            </div>
+                            <div id="weightResult" class="p-4 bg-slate-900 text-white rounded-xl text-center">
+                                <p class="text-xs text-slate-400">RESULTING WEIGHT ON <span id="planetName">EARTH</span></p>
+                                <p class="text-4xl font-bold text-green-400 mt-1"><span id="weightVal">686</span> <span class="text-xl">N</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acceleration due to Gravity -->
+        <section id="gravity" class="space-y-8">
+            <h2 class="text-3xl font-bold border-l-4 border-blue-500 pl-4">Acceleration due to Gravity</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    <p class="text-lg text-slate-600">Gravity causes objects to accelerate towards the center of the earth. On Earth, this acceleration is approximately <strong>9.8 m/s&sup2;</strong>.</p>
+                    <div class="p-6 bg-blue-50 rounded-xl border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-2 underline">The Vacuum Rule</h4>
+                        <p class="text-sm">In the <strong>absence of air resistance</strong>, all objects fall with the same acceleration regardless of their mass.</p>
+                    </div>
+                    
+                    <!-- Simulation Controls -->
+                    <div class="card p-6 border border-slate-200 space-y-4 shadow-sm">
+                        <h4 class="font-bold text-sm uppercase tracking-widest text-slate-500">Experiment Settings</h4>
+                        <div class="flex items-center space-x-4">
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="vacuumMode" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                <span class="ml-3 text-sm font-medium text-slate-700">Vacuum Mode</span>
+                            </label>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="startDrop()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                Drop Objects
+                            </button>
+                            <button onclick="resetDrop()" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-300 transition">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-2 border-slate-200 text-center relative h-[450px] overflow-hidden flex flex-col">
+                    <h4 class="font-bold mb-4 text-sm text-slate-500 uppercase tracking-widest">Leaning Tower Simulation</h4>
+                    
+                    <!-- Simulation Area -->
+                    <div class="relative flex-grow mt-4 border-b-4 border-slate-400 bg-slate-50 rounded-t-lg">
+                        <!-- Tower Visual -->
+                        <div class="absolute right-0 bottom-0 top-0 w-32 bg-slate-200 opacity-40 border-l-2 border-slate-300 skew-x-[-12deg] origin-bottom z-0"></div>
+                        
+                        <!-- Falling Objects -->
+                        <div class="relative h-[330px] w-full z-10">
+                            <!-- Heavy Object -->
+                            <div id="heavyObj" class="absolute left-1/4 top-0 w-12 h-12 bg-slate-700 rounded-full border-2 border-white flex flex-col items-center justify-center text-[8px] text-white font-bold shadow-lg transition-all duration-75 ease-linear">
+                                <span class="text-lg">🌑</span>
+                                HEAVY
+                            </div>
+                            <!-- Light Object -->
+                            <div id="lightObj" class="absolute left-2/4 top-0 w-12 h-12 bg-blue-400 rounded-full border-2 border-white flex flex-col items-center justify-center text-[8px] text-white font-bold shadow-lg transition-all duration-75 ease-linear">
+                                <span class="text-lg">🪶</span>
+                                LIGHT
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <p id="simStatus" class="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">Ready to drop from the tower...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check 1 -->
+        <section class="space-y-4">
+            <div class="progress-check-container space-y-4">
+                <h3 class="text-xl font-bold text-blue-800 flex items-center uppercase tracking-wide">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    Progress Check: Concepts & Calculations
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <p class="font-semibold text-sm">1. State the effects of a force.</p>
+                            <input type="text" data-keywords="speed,direction,shape" class="check-input pc-auto mt-2" placeholder="List 3 effects (e.g. speed, direction...)">
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <p class="font-semibold text-sm">2. Classify: Identify as Contact (C) or Non-Contact (NC).</p>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <div class="flex items-center space-x-2"><span class="text-[10px] w-20">Tension:</span><input type="text" data-ans="C" class="check-input pc-auto"></div>
+                                <div class="flex items-center space-x-2"><span class="text-[10px] w-20">Magnet:</span><input type="text" data-ans="NC" class="check-input pc-auto"></div>
+                                <div class="flex items-center space-x-2"><span class="text-[10px] w-20">Gravity:</span><input type="text" data-ans="NC" class="check-input pc-auto"></div>
+                                <div class="flex items-center space-x-2"><span class="text-[10px] w-20">Friction:</span><input type="text" data-ans="C" class="check-input pc-auto"></div>
+                                <div class="flex items-center space-x-2"><span class="text-[10px] w-20">Air Resist:</span><input type="text" data-ans="C" class="check-input pc-auto"></div>
+                                <div class="flex items-center space-x-2"><span class="text-[10px] w-20">Electrostat:</span><input type="text" data-ans="NC" class="check-input pc-auto"></div>
+                                <div class="flex items-center space-x-2"><span class="text-[10px] w-20">Upthrust:</span><input type="text" data-ans="C" class="check-input pc-auto"></div>
+                                <div class="flex items-center space-x-2"><span class="text-[10px] w-20">Normal:</span><input type="text" data-ans="C" class="check-input pc-auto"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <p class="font-semibold text-sm">3. Mass vs Weight on Mars comparison.</p>
+                            <input type="text" data-keywords="mass same,weight different" class="check-input pc-auto mt-2" placeholder="What happens to mass and weight?">
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <p class="font-bold text-blue-700">Calculations (g = 9.8 N/kg)</p>
+                        <ul class="space-y-2 text-xs font-medium">
+                            <li class="p-2 bg-white rounded border flex items-center justify-between">
+                                <span>Weight of 5kg stone:</span>
+                                <div class="flex items-center space-x-1"><input type="text" data-ans="49" class="check-input w-20 pc-auto"> <span>N</span></div>
+                            </li>
+                            <li class="p-2 bg-white rounded border flex items-center justify-between">
+                                <span>Weight of 300g wood:</span>
+                                <div class="flex items-center space-x-1"><input type="text" data-ans="2.94" class="check-input w-20 pc-auto"> <span>N</span></div>
+                            </li>
+                            <li class="p-2 bg-white rounded border flex items-center justify-between">
+                                <span>Weight of 40mg object:</span>
+                                <div class="flex items-center space-x-1"><input type="text" data-ans="0.000392" class="check-input w-20 pc-auto"> <span>N</span></div>
+                            </li>
+                            <li class="p-2 bg-white rounded border flex items-center justify-between">
+                                <span>Mass of 20N object:</span>
+                                <div class="flex items-center space-x-1"><input type="text" data-ans="2.04" class="check-input w-20 pc-auto"> <span>kg</span></div>
+                            </li>
+                            <li class="p-2 bg-white rounded border flex items-center justify-between">
+                                <span>Mass of 80kN object:</span>
+                                <div class="flex items-center space-x-1"><input type="text" data-ans="8163.27" class="check-input w-20 pc-auto"> <span>kg</span></div>
+                            </li>
+                            <li class="p-2 bg-white rounded border flex items-center justify-between">
+                                <span>Gravity (90kg, 147N):</span>
+                                <div class="flex items-center space-x-1"><input type="text" data-ans="1.63" class="check-input w-20 pc-auto"> <span>N/kg</span></div>
+                            </li>
+                            <li class="p-2 bg-white rounded border flex items-center justify-between">
+                                <span>Gravity (30kg, 120N):</span>
+                                <div class="flex items-center space-x-1"><input type="text" data-ans="4" class="check-input w-20 pc-auto"> <span>N/kg</span></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultant Force -->
+        <section id="resultants" class="space-y-8">
+            <h2 class="text-3xl font-bold border-l-4 border-blue-500 pl-4">Resultant Force</h2>
+            <p class="text-slate-600">The <strong>Resultant Force</strong> is the single force that has the same effect as all forces acting on an object combined.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Linear Forces -->
+                <div class="card p-6">
+                    <h3 class="font-bold mb-4">Forces in a Straight Line</h3>
+                    <div class="canvas-container h-48 mb-4 relative flex items-center justify-center bg-slate-50">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center">
+                                <div class="h-1 w-12 bg-blue-500"></div>
+                                <div class="w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-l-8 border-l-blue-500"></div>
+                                <span class="ml-2 font-bold text-xs">200N</span>
+                            </div>
+                            <div class="w-16 h-16 bg-slate-800 rounded flex items-center justify-center text-white font-bold text-[10px]">BOX</div>
+                            <div class="flex items-center">
+                                <div class="w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-8 border-r-red-500"></div>
+                                <div class="h-1 w-8 bg-red-500"></div>
+                                <span class="ml-2 font-bold text-xs">140N</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="text-sm space-y-2">
+                        <li>• <strong>Same direction:</strong> Add them up.</li>
+                        <li>• <strong>Opposite directions:</strong> Subtract them.</li>
+                        <li class="p-3 bg-blue-50 rounded font-bold mt-4 text-xs">Calculation: 200N - 140N = 60N East</li>
+                    </ul>
+                </div>
+
+                <!-- Right Angle Forces -->
+                <div class="card p-6">
+                    <h3 class="font-bold mb-4">Forces at Right Angles</h3>
+                    <div class="canvas-container h-48 mb-4 flex items-center justify-center bg-slate-50">
+                        <svg viewBox="0 0 200 150" class="w-40">
+                            <line x1="40" y1="110" x2="140" y2="110" stroke="#3b82f6" stroke-width="3" />
+                            <polygon points="140,110 132,106 132,114" fill="#3b82f6" />
+                            <text x="70" y="130" font-size="12" font-weight="bold">4N</text>
+                            <line x1="40" y1="110" x2="40" y2="30" stroke="#3b82f6" stroke-width="3" />
+                            <polygon points="40,30 36,38 44,38" fill="#3b82f6" />
+                            <text x="15" y="70" font-size="12" font-weight="bold">3N</text>
+                            <line x1="40" y1="110" x2="140" y2="30" stroke="#ef4444" stroke-width="2" stroke-dasharray="4" />
+                            <text x="110" y="65" font-size="12" font-weight="bold" fill="#ef4444">F = 5N</text>
+                        </svg>
+                    </div>
+                    <p class="text-sm mb-4">Use <strong>Pythagoras' Theorem</strong> for the magnitude and <strong>Trigonometry</strong> for the direction.</p>
+                    <div class="text-xs bg-slate-900 text-white p-4 rounded-lg space-y-1">
+                        <p>F&sup2; = 4&sup2; + 3&sup2; = 16 + 9 = 25</p>
+                        <p>F = &radic;25 = 5N</p>
+                        <p>&theta; = tan⁻¹(4/3) = 53.1&deg;</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultant Workshop -->
+            <div class="progress-check-container space-y-6">
+                <h3 class="text-xl font-bold text-blue-800 flex items-center uppercase tracking-wide">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    Resultant Workshop: Detailed Scenarios
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-4 rounded-lg border text-center space-y-3">
+                        <div class="h-24 flex items-center justify-center bg-slate-50 rounded">
+                            <svg viewBox="0 0 100 40" class="w-full h-full">
+                                <line x1="10" y1="20" x2="40" y2="20" stroke="#3b82f6" stroke-width="2" /><polygon points="10,20 16,17 16,23" fill="#3b82f6" />
+                                <line x1="40" y1="20" x2="60" y2="20" stroke="#ef4444" stroke-width="2" /><polygon points="60,20 54,17 54,23" fill="#ef4444" />
+                                <text x="15" y="15" font-size="8">8N</text><text x="45" y="15" font-size="8">3N</text>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-600 block uppercase">i. Opposite Planes</span>
+                        <input type="text" data-ans="5N West" class="check-input pc-auto text-center" placeholder="e.g. 5N West">
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border text-center space-y-3">
+                        <div class="h-24 flex items-center justify-center bg-slate-50 rounded">
+                            <svg viewBox="0 0 100 40" class="w-full h-full">
+                                <line x1="50" y1="20" x2="50" y2="5" stroke="#3b82f6" stroke-width="2" /><polygon points="50,5 47,11 53,11" fill="#3b82f6" />
+                                <line x1="50" y1="20" x2="50" y2="35" stroke="#ef4444" stroke-width="2" /><polygon points="50,35 47,29 53,29" fill="#ef4444" />
+                                <text x="55" y="10" font-size="8">60N</text><text x="55" y="32" font-size="8">45N</text>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-600 block uppercase">ii. Vertical Vectors</span>
+                        <input type="text" data-ans="15N North" class="check-input pc-auto text-center" placeholder="e.g. 15N North">
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border text-center space-y-3">
+                        <div class="h-24 flex items-center justify-center bg-slate-50 rounded">
+                            <svg viewBox="0 0 100 40" class="w-full h-full">
+                                <line x1="20" y1="20" x2="50" y2="20" stroke="#3b82f6" stroke-width="2" /><polygon points="20,20 26,17 26,23" fill="#3b82f6" />
+                                <line x1="50" y1="20" x2="70" y2="20" stroke="#ef4444" stroke-width="2" /><polygon points="70,20 64,17 64,23" fill="#ef4444" />
+                                <text x="25" y="15" font-size="8">700N</text><text x="55" y="15" font-size="8">200N</text>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-600 block uppercase">iii. Balanced Pulls</span>
+                        <input type="text" data-ans="500N West" class="check-input pc-auto text-center" placeholder="e.g. 500N West">
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border text-center space-y-3">
+                        <div class="h-24 flex items-center justify-center bg-slate-50 rounded px-2">
+                            <svg viewBox="0 0 120 40" class="w-full h-full">
+                                <line x1="10" y1="20" x2="30" y2="20" stroke="#ef4444" stroke-width="2" /><polygon points="10,20 16,17 16,23" fill="#ef4444" />
+                                <line x1="30" y1="20" x2="110" y2="20" stroke="#3b82f6" stroke-width="2" /><polygon points="80,20 86,17 86,23" fill="#3b82f6" /><polygon points="110,20 104,17 104,23" fill="#3b82f6" />
+                                <text x="12" y="15" font-size="7">210N</text><text x="50" y="15" font-size="7">120N, 190N</text>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-600 block uppercase">iv. Multiple Vectors</span>
+                        <input type="text" data-ans="100N East" class="check-input pc-auto text-center" placeholder="e.g. 100N East">
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border text-center space-y-3">
+                        <div class="h-24 flex items-center justify-center bg-slate-50 rounded">
+                            <svg viewBox="0 0 100 40" class="w-full h-full">
+                                <line x1="40" y1="35" x2="40" y2="10" stroke="#3b82f6" stroke-width="2" /><polygon points="40,10 37,16 43,16" fill="#3b82f6" />
+                                <line x1="40" y1="35" x2="80" y2="35" stroke="#3b82f6" stroke-width="2" /><polygon points="80,35 74,32 74,38" fill="#3b82f6" />
+                                <text x="25" y="25" font-size="7">3.2N</text><text x="55" y="32" font-size="7">4.0N</text>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-600 block uppercase">v. Right Angle (Mag)</span>
+                        <input type="text" data-ans="5.12" class="check-input pc-auto text-center" placeholder="Magnitude (2 d.p.)">
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border text-center space-y-3">
+                        <div class="h-24 flex items-center justify-center bg-slate-50 rounded">
+                            <svg viewBox="0 0 100 40" class="w-full h-full">
+                                <line x1="30" y1="35" x2="30" y2="5" stroke="#3b82f6" stroke-width="2" /><polygon points="30,5 27,11 33,11" fill="#3b82f6" />
+                                <line x1="30" y1="35" x2="80" y2="35" stroke="#3b82f6" stroke-width="2" /><polygon points="80,35 74,32 74,38" fill="#3b82f6" />
+                                <text x="20" y="20" font-size="7">7.0N</text><text x="50" y="32" font-size="7">6N</text>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-600 block uppercase">vi. Right Angle (Mag)</span>
+                        <input type="text" data-ans="9.22" class="check-input pc-auto text-center" placeholder="Magnitude (2 d.p.)">
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border text-center space-y-3 lg:col-span-1 md:col-span-2 mx-auto w-full">
+                        <div class="h-24 flex items-center justify-center bg-slate-50 rounded">
+                            <svg viewBox="0 0 100 40" class="w-full h-full">
+                                <line x1="30" y1="35" x2="30" y2="0" stroke="#3b82f6" stroke-width="2" /><polygon points="30,0 27,6 33,6" fill="#3b82f6" />
+                                <line x1="30" y1="35" x2="90" y2="35" stroke="#3b82f6" stroke-width="2" /><polygon points="90,35 84,32 84,38" fill="#3b82f6" />
+                                <text x="18" y="15" font-size="7">15N</text><text x="55" y="32" font-size="7">10N</text>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-600 block uppercase">vii. Right Angle (Mag)</span>
+                        <input type="text" data-ans="18.03" class="check-input pc-auto text-center" placeholder="Magnitude (2 d.p.)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 border-t border-slate-800 text-center">
+        <p class="text-xs">&copy; 2024 Physics Academy. L5 Forces Module.</p>
+    </footer>
+
+    <!-- Success Message Box -->
+    <div id="message-box" class="fixed bottom-10 right-10 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 text-white p-4 rounded-xl shadow-2xl flex items-center space-x-3">
+            <div id="msg-icon" class="text-green-400">✨</div>
+            <p id="msg-text" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <script>
+        // Gravity Lab
+        let currentG = 9.8;
+        const massRange = document.getElementById('massRange');
+        const massVal = document.getElementById('massVal');
+        const weightVal = document.getElementById('weightVal');
+        const planetName = document.getElementById('planetName');
+
+        function updateWeight() {
+            const m = parseFloat(massRange.value);
+            massVal.innerText = m;
+            const w = (m * currentG).toFixed(1);
+            weightVal.innerText = w;
+        }
+
+        function setGravity(g, name) {
+            currentG = g;
+            planetName.innerText = name.toUpperCase();
+            updateWeight();
+            showMessage(`Changed gravity to ${name} (${g} N/kg)`);
+        }
+
+        massRange.addEventListener('input', updateWeight);
+
+        // --- Tower Simulation Logic ---
+        let simActive = false;
+        let simStartTime = null;
+        const heavyObj = document.getElementById('heavyObj');
+        const lightObj = document.getElementById('lightObj');
+        const vacuumMode = document.getElementById('vacuumMode');
+        const simStatus = document.getElementById('simStatus');
+        const TOWER_HEIGHT = 280; // Pixels to ground
+
+        function startDrop() {
+            if (simActive) return;
+            resetDrop();
+            simActive = true;
+            simStartTime = performance.now();
+            simStatus.innerText = "Falling...";
+            requestAnimationFrame(animateDrop);
+        }
+
+        function resetDrop() {
+            simActive = false;
+            heavyObj.style.top = '0px';
+            lightObj.style.top = '0px';
+            simStatus.innerText = "Ready to drop from the tower...";
+        }
+
+        function animateDrop(timestamp) {
+            if (!simActive) return;
+            
+            const elapsed = (timestamp - simStartTime) / 1000; // seconds
+            const isVacuum = vacuumMode.checked;
+            
+            // Visual gravity constant
+            const g = 350; 
+            
+            let heavyPos = 0.5 * g * Math.pow(elapsed, 2);
+            let lightPos;
+            
+            if (isVacuum) {
+                lightPos = heavyPos;
+            } else {
+                // Drag effect: Slower acceleration for light object
+                lightPos = 0.5 * (g * 0.45) * Math.pow(elapsed, 2);
+            }
+            
+            // Limit to ground
+            if (heavyPos >= TOWER_HEIGHT) heavyPos = TOWER_HEIGHT;
+            if (lightPos >= TOWER_HEIGHT) lightPos = TOWER_HEIGHT;
+            
+            heavyObj.style.top = heavyPos + 'px';
+            lightObj.style.top = lightPos + 'px';
+            
+            if (heavyPos < TOWER_HEIGHT || lightPos < TOWER_HEIGHT) {
+                requestAnimationFrame(animateDrop);
+            } else {
+                simActive = false;
+                if (isVacuum) {
+                    simStatus.innerText = "Simulation Complete: Both hit together!";
+                } else {
+                    simStatus.innerText = "Simulation Complete: Light object was slowed by air.";
+                }
+            }
+        }
+
+        // Progress Check Marking
+        document.querySelectorAll('.pc-auto').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const val = e.target.value.trim().toLowerCase();
+                const ans = e.target.getAttribute('data-ans');
+                const keywords = e.target.getAttribute('data-keywords');
+                
+                let isCorrect = false;
+                
+                if (ans) {
+                    isCorrect = val === ans.toLowerCase();
+                } else if (keywords) {
+                    const keys = keywords.split(',');
+                    isCorrect = keys.every(k => val.includes(k.trim().toLowerCase()));
+                }
+
+                if (isCorrect) {
+                    e.target.classList.remove('is-wrong');
+                    e.target.classList.add('is-correct');
+                } else if (val !== "") {
+                    e.target.classList.remove('is-correct');
+                    e.target.classList.add('is-wrong');
+                } else {
+                    e.target.classList.remove('is-correct', 'is-wrong');
+                }
+            });
+        });
+
+        // Message System
+        function showMessage(text) {
+            const box = document.getElementById('message-box');
+            const txt = document.getElementById('msg-text');
+            txt.innerText = text;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        window.onload = () => { updateWeight(); };
+    </script>
+</body>
+</html>
